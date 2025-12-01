@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Nutrición</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: #f8f4e8;
+            overflow-x: hidden;
+        }
+
+        /* Fondo decorativo estilo "hojas" */
+        .leaf {
+            position: absolute;
+            opacity: 0.25;
+            animation: float 10s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .leaf1 { top: 10%; left: 5%; animation-duration: 12s; }
+        .leaf2 { top: 50%; left: 80%; animation-duration: 9s; }
+        .leaf3 { top: 75%; left: 20%; animation-duration: 11s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Caja de secciones */
+        .section-box {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Hojas decorativas -->
+<img src="https://i.imgur.com/E9H8YqA.png" class="leaf leaf1" width="120">
+<img src="https://i.imgur.com/E9H8YqA.png" class="leaf leaf2" width="150">
+<img src="https://i.imgur.com/E9H8YqA.png" class="leaf leaf3" width="100">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#inicio">Portfolio — Nutrición</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="#sobre">Sobre mí</a></li>
+                <li class="nav-item"><a class="nav-link" href="#formacion">Formación</a></li>
+                <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- INICIO -->
+<section id="inicio" class="container" style="padding-top:120px;">
+    <div class="section-box">
+        <h2 class="fw-bold text-success">Portfolio — Nutrición</h2>
+        <p>Mi nombre es Santino. Tengo 17 años, estoy terminando el secundario y pronto comenzaré mis estudios en la Facultad de Medicina (UBA) con idea de formarme en nutrición y salud.</p>
+    </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre" class="container">
+    <div class="section-box">
+        <h3 class="fw-bold">Sobre mí</h3>
+        <p>Soy una persona curiosa y práctica: me interesa mucho la alimentación y cómo influye en el bienestar físico y mental. Consumo contenido educativo de profesionales y creadores, y busco formarme con base científica.</p>
+        <p>Quiero compartir información accesible y confiable, y combinar estudios universitarios con divulgación y educación alimentaria.</p>
+    </div>
+</section>
+
+<!-- FORMACIÓN -->
+<section id="formacion" class="container">
+    <div class="section-box">
+        <h3 class="fw-bold">Formación Académica</h3>
+        <ul>
+            <li>Secundario en curso – orientación en ciencias sociales y naturales.</li>
+            <li>Aprendizaje autodidacta a través de videos, cursos y especialistas en nutrición, entrenamiento y salud pública.</li>
+            <li>Objetivo: ingresar a la Facultad de Medicina (UBA) con orientación en nutrición.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades" class="container">
+    <div class="section-box">
+        <h3 class="fw-bold">Habilidades</h3>
+        <span class="badge bg-success m-1">Comunicación clara</span>
+        <span class="badge bg-success m-1">Disciplina</span>
+        <span class="badge bg-success m-1">Planificación de comidas</span>
+        <span class="badge bg-success m-1">Seguimiento de rutinas</span>
+        <span class="badge bg-success m-1">Organización</span>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="container">
+    <div class="section-box text-center">
+        <h3 class="fw-bold">Contacto</h3>
+        <p>Podés contactarme aquí:</p>
+        <a href="https://linkedin.com" class="btn btn-success m-2" target="_blank">LinkedIn</a>
+        <a href="https://instagram.com" class="btn btn-success m-2" target="_blank">Instagram</a>
+        <a href="mailto:sgr40182@gmail.com" class="btn btn-outline-success m-2">sgr40182@gmail.com</a>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

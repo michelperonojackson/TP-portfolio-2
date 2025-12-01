@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portafolios Interactivos</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: #eef5ff;
+            overflow-x: hidden;
+        }
+
+        /* ---- Círculos animados del portfolio de psicología ---- */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(140, 180, 255, 0.35);
+            animation: float 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .c1 { width: 280px; height: 280px; top: 10%; left: 5%; animation-duration: 9s; }
+        .c2 { width: 200px; height: 200px; top: 40%; left: 60%; animation-duration: 11s; }
+        .c3 { width: 350px; height: 350px; top: 70%; left: -10%; animation-duration: 10s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(25px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Botones navbar */
+        .nav-link {
+            font-weight: 500;
+        }
+
+        .section-box {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- CÍRCULOS ANIMADOS PSICOLOGÍA -->
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#inicio">Portfolio — Psicología</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="#sobre">Sobre mí</a></li>
+                <li class="nav-item"><a class="nav-link" href="#formacion">Formación</a></li>
+                <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- INICIO -->
+<section id="inicio" class="container" style="padding-top:120px;">
+    <div class="section-box">
+        <h2 class="fw-bold text-primary">Portfolio — Psicología</h2>
+        <p>Mi nombre es Julián Micael Mandel, tengo 17 años y estoy finalizando 5to año. Planeo estudiar Psicología para seguir aprendiendo sobre la mente y las emociones.</p>
+    </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre" class="container">
+    <div class="section-box">
+        <h3 class="fw-bold">Sobre mí</h3>
+        <p>Durante mucho tiempo sentí que no encajaba y me sentía aislado, hasta que empecé a interesarme en cómo sentimos y procesamos emociones. Me ayudó a entenderme mejor y a comprender a los demás. Soy curioso, empático, flexible y me encanta aprender sobre la mente humana.</p>
+    </div>
+</section>
+
+<!-- FORMACIÓN -->
+<section id="formacion" class="container">
+    <div class="section-box">
+        <h3 class="fw-bold">Formación Académica</h3>
+        <ul>
+            <li>Seminarios: Psicología Social, Psicología del Desarrollo, Evaluación.</li>
+            <li>Investigación: "Impacto de las redes sociales en la autoestima adolescente".</li>
+        </ul>
+    </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades" class="container">
+    <div class="section-box">
+        <h3 class="fw-bold">Habilidades</h3>
+        <span class="badge bg-primary m-1">Escucha Activa</span>
+        <span class="badge bg-primary m-1">Empatía</span>
+        <span class="badge bg-primary m-1">Comunicación Efectiva</span>
+        <span class="badge bg-primary m-1">Psicoanálisis</span>
+        <span class="badge bg-primary m-1">Trabajo en equipo</span>
+        <span class="badge bg-primary m-1">Análisis Conductual</span>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="container">
+    <div class="section-box text-center">
+        <h3 class="fw-bold">Contacto</h3>
+        <p>Podés encontrarme en los siguientes enlaces:</p>
+        <a href="https://linkedin.com" class="btn btn-primary m-2" target="_blank">LinkedIn</a>
+        <a href="https://instagram.com" class="btn btn-primary m-2" target="_blank">Instagram</a>
+        <a href="mailto:micael.zoom@gmail.com" class="btn btn-outline-primary m-2">micael.zoom@gmail.com</a>
+    </div>
+</section>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
