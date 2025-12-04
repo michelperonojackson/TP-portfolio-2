@@ -1,131 +1,503 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio — Nutrición</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Nutrición</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap');
+    </style>
+    
+    <style>
+        /* --- Variables y Reset Básico --- */
+        :root {
+            --color-bg-light: #f4f2eb;
+            --color-green-primary: #89a895; /* Verde oliva/claro */
+            --color-green-dark: rgba(130, 158, 137, 0.9); /* Verde oscuro/transparente para nav */
+            --color-card-bg: #fff; /* Fondo blanco para las tarjetas */
+            --font-family-primary: 'Quicksand', sans-serif;
+            --color-dark-text: #333;
+        }
+
         body {
-            background: #f8f4e8;
-            overflow-x: hidden;
+            background-color: var(--color-bg-light);
+            font-family: var(--font-family-primary);
+            color: var(--color-dark-text);
+            padding-top: 100px; /* **IMPORTANTE**: Espacio para la Navbar fija */
         }
 
-        /* Fondo decorativo estilo "hojas" */
-        .leaf {
-            position: absolute;
-            opacity: 0.25;
-            animation: float 10s ease-in-out infinite;
-            z-index: -1;
+        /* --- ESTILOS COMUNES --- */
+        .section-padding {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* --- BARRA DE NAVEGACIÓN FIJA (MODIFICADO) --- */
+        .main-navbar {
+            position: fixed; /* Hace que la barra se quede arriba */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px; /* Altura fija */
+            z-index: 1000; /* Asegura que esté por encima de todo */
+            background-color: var(--color-bg-light); /* Fondo claro para que el contenido pase por debajo */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
 
-        .leaf1 { top: 10%; left: 5%; animation-duration: 12s; }
-        .leaf2 { top: 50%; left: 80%; animation-duration: 9s; }
-        .leaf3 { top: 75%; left: 20%; animation-duration: 11s; }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(20px); }
-            100% { transform: translateY(0px); }
-        }
-
-        /* Caja de secciones */
-        .section-box {
-            background: white;
-            padding: 30px;
-            border-radius: 18px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-            margin-bottom: 40px;
-        }
-
-        .nav-link {
+        .logo-box {
+            background-color: var(--color-green-dark);
+            color: #fff;
             font-weight: 500;
+            line-height: 1;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .logo-box p { font-weight: 700; }
+        
+        .nav-link-btn { /* Clase para los nuevos enlaces/botones */
+            display: inline-block;
+            background-color: var(--color-green-dark);
+            color: #fff;
+            border: none;
+            padding: 8px 25px;
+            text-decoration: none; /* Quitamos el subrayado del enlace */
+            border-radius: 50px; /* Pill shape */
+            font-weight: 500;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .nav-link-btn:hover {
+            background-color: var(--color-green-primary);
+            color: #fff;
+        }
+        
+        /* Ajuste de anclas para que el contenido no quede debajo de la navbar */
+        .target-offset::before {
+            content: "";
+            display: block;
+            height: 90px; /* Altura de la navbar */
+            margin: -90px 0 0; /* Margen negativo igual a la altura */
         }
 
+        /* Resto de estilos (Sin cambios mayores, solo renombrando nav-btn) */
+        .card-content {
+            background-color: var(--color-card-bg);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+        }
+        .section-title-main {
+            color: var(--color-dark-text); 
+            font-weight: 300;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        .text-content-card {
+             color: #555;
+            font-weight: 500;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* --- ANIMACIÓN DE HOJAS FLOTANTES --- */
+        @keyframes subtle-float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(5px, -5px) rotate(1deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .leaf-background {
+            position: absolute;
+            background-image: url('image 29.png'); 
+            background-size: contain;
+            background-repeat: no-repeat;
+            width: 50px; 
+            height: 50px;
+            opacity: 0.8;
+            z-index: 5;
+            animation: subtle-float 8s ease-in-out infinite alternate;
+        }
+        
+        /* --- FRAME 1 (HERO) --- */
+        .hero-section {
+            min-height: 100vh;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+        .portfolio-title {
+            color: var(--color-green-primary);
+            font-weight: 300;
+            font-size: 3.5rem;
+        }
+        .lead-text {
+            color: #555;
+            font-weight: 500;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 80%;
+        }
+        .image-container { padding-right: 0; }
+        .green-blob {
+            position: absolute;
+            top: -50px;
+            right: -100px;
+            width: 650px;
+            height: 650px;
+            background-color: var(--color-green-primary);
+            border-radius: 40% 70% 30% 60% / 50% 40% 60% 50%;
+            opacity: 0.3;
+            z-index: 1;
+            transform: rotate(-10deg);
+        }
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            z-index: 2;
+            margin-top: 50px;
+        }
+
+        /* --- FRAME 2 (SOBRE MÍ) --- */
+        .sobre-mi-section {
+            background-color: var(--color-bg-light);
+        }
+        .sobre-mi-image-wrapper {
+            position: relative;
+            padding: 0;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .sobre-mi-image {
+            width: 90%;
+            height: auto;
+            border-radius: 15px;
+        }
+        /* Posiciones específicas para hojas del Frame 2 */
+        #leaf-2-1 { top: 10%; left: 5%; transform: scale(0.8) rotate(10deg); animation-duration: 9s; }
+        #leaf-2-2 { top: 80%; left: 20%; transform: scale(1.2) rotate(-5deg); animation-duration: 7s; }
+        #leaf-2-3 { top: 5%; right: 50%; transform: scale(0.9) rotate(-15deg); animation-duration: 10s; }
+        #leaf-2-4 { top: 70%; right: 40%; transform: scale(1.1) rotate(20deg); animation-duration: 8s; }
+
+        /* --- FRAME 3 (FORMACIÓN) --- */
+        .formacion-section {
+            background-color: var(--color-bg-light);
+            position: relative; 
+        }
+        .formacion-title-absolute {
+            color: var(--color-green-primary);
+            font-weight: 300;
+            font-size: 3.5rem; 
+            opacity: 0.6; 
+            position: absolute;
+            top: 80px; 
+            left: 40px; 
+            z-index: 5; 
+            white-space: nowrap; 
+        }
+        
+        .formacion-list p {
+            font-weight: 700;
+            color: var(--color-green-primary);
+            font-size: 1.1rem;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        .formacion-list ul {
+            list-style: none;
+            padding-left: 0;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .formacion-list ul li {
+            line-height: 1.6;
+        }
+        /* Posiciones específicas para hojas del Frame 3 */
+        #leaf-3-1 { top: 10%; right: 10%; transform: scale(0.9) rotate(5deg); animation-duration: 7s; }
+        #leaf-3-2 { top: 50%; left: 15%; transform: scale(1.1) rotate(-10deg); animation-duration: 9s; }
+        #leaf-3-3 { top: 85%; right: 40%; transform: scale(0.7) rotate(20deg); animation-duration: 6s; }
+        #leaf-3-4 { top: 30%; right: 50%; transform: scale(1.0) rotate(15deg); animation-duration: 8s; }
+
+        /* --- FRAME 4 (HABILIDADES) --- */
+        .habilidades-section {
+            background-color: var(--color-bg-light);
+            text-align: center;
+        }
+        .habilidades-wrapper {
+            position: relative;
+            height: 500px; 
+            margin-top: 50px;
+        }
+        .skill-blob {
+            background-color: var(--color-green-primary);
+            color: var(--color-card-bg); 
+            padding: 20px 30px;
+            border-radius: 40% 60% 70% 30% / 50% 50% 50% 50%; 
+            text-align: center;
+            font-weight: 500;
+            position: absolute;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+            z-index: 10; 
+            transition: transform 0.3s;
+        }
+        .skill-blob:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- FRAME 5 (CONTACTO) --- */
+        .contacto-section {
+            background-color: var(--color-bg-light);
+            text-align: center;
+            min-height: 80vh; 
+            display: flex;
+            align-items: center;
+        }
+        .resumen-blob {
+            background-color: var(--color-green-primary);
+            border-radius: 60% 40% 50% 50% / 40% 60% 50% 50%;
+            padding: 50px;
+            color: white;
+            position: relative;
+            z-index: 8;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        .resumen-blob h3 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            color: white;
+        }
+        .resumen-content {
+            text-align: left;
+            font-weight: 500;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        .resumen-content strong {
+            font-weight: 700;
+        }
+        
+        /* Contenedor de contacto (cuadro blanco) */
+        .contact-card-overlay {
+            background-color: var(--color-card-bg);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            position: absolute;
+            bottom: -50px; 
+            right: 0;
+            width: 400px;
+            z-index: 15;
+            text-align: center;
+        }
+        .contact-card-overlay h4 {
+            color: var(--color-green-primary);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        /* Estilos de botones de redes sociales */
+        .social-link {
+            display: inline-block;
+            margin: 0 10px;
+            transition: transform 0.2s;
+        }
+        .social-link:hover {
+            transform: scale(1.1);
+        }
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
     </style>
 </head>
 <body>
 
-<!-- Hojas decorativas -->
-<img src="https://i.imgur.com/E9H8YqA.png" class="leaf leaf1" width="120">
-<img src="https://i.imgur.com/E9H8YqA.png" class="leaf leaf2" width="150">
-<img src="https://i.imgur.com/E9H8YqA.png" class="leaf leaf3" width="100">
-
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="#inicio">Portfolio — Nutrición</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" href="#sobre">Sobre mí</a></li>
-                <li class="nav-item"><a class="nav-link" href="#formacion">Formación</a></li>
-                <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
-            </ul>
+    <nav class="main-navbar">
+        <div class="container h-100 d-flex justify-content-between align-items-center">
+             <div class="logo-box p-3 rounded-pill text-white">
+                <small class="d-block">Port-Folio</small>
+                <p class="mb-0">Santino Garrido Bucafusco</p>
+            </div>
+            <div class="nav-links d-flex gap-3">
+                <a href="#inicio" class="nav-link-btn">inicio</a>
+                <a href="#sobre-mi" class="nav-link-btn">sobre mi</a>
+                <a href="#formacion" class="nav-link-btn">formacion</a>
+                <a href="#habilidades" class="nav-link-btn">habilidades</a>
+                <a href="#proyectos" class="nav-link-btn">proyectos</a>
+                <a href="#contacto" class="nav-link-btn">contacto</a>
+            </div>
         </div>
-    </div>
-</nav>
+    </nav>
 
-<!-- INICIO -->
-<section id="inicio" class="container" style="padding-top:120px;">
-    <div class="section-box">
-        <h2 class="fw-bold text-success">Portfolio — Nutrición</h2>
-        <p>Mi nombre es Santino. Tengo 17 años, estoy terminando el secundario y pronto comenzaré mis estudios en la Facultad de Medicina (UBA) con idea de formarme en nutrición y salud.</p>
-    </div>
-</section>
+    <header id="inicio" class="hero-section container-fluid target-offset">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-content">
+                    <h1 class="display-5 mb-4 portfolio-title">
+                        Portfolio – Nutrición
+                    </h1>
+                    <p class="lead-text">
+                        Mi nombre es Santino, tengo 17 años, estoy terminando el secundario y en breve empezaré mis estudios en la Facultad de Medicina (UBA) con la idea de formarme en nutrición y salud.
+                    </p>
+                </div>
+                <div class="col-md-6 image-container d-flex justify-content-end position-relative">
+                    <div class="green-blob"></div>
+                    <img src="nutricion-portada 1.png" alt="Alimentos saludables" class="img-fluid hero-image position-relative">
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <hr>
 
-<!-- SOBRE MÍ -->
-<section id="sobre" class="container">
-    <div class="section-box">
-        <h3 class="fw-bold">Sobre mí</h3>
-        <p>Soy una persona curiosa y práctica: me interesa mucho la alimentación y cómo influye en el bienestar físico y mental. Consumo contenido educativo de profesionales y creadores, y busco formarme con base científica.</p>
-        <p>Quiero compartir información accesible y confiable, y combinar estudios universitarios con divulgación y educación alimentaria.</p>
-    </div>
-</section>
+    <section id="sobre-mi" class="sobre-mi-section section-padding container-fluid target-offset">
+        <div class="container my-5">
+            
+            <div id="leaf-2-1" class="leaf-background"></div>
+            <div id="leaf-2-2" class="leaf-background"></div>
+            <div id="leaf-2-3" class="leaf-background"></div>
+            <div id="leaf-2-4" class="leaf-background"></div>
+            
+            <div class="row align-items-center">
+                
+                <div class="col-md-7">
+                    <div class="card-content">
+                        <h2 class="section-title-main" style="color: var(--color-green-primary); font-weight: 700;">Sobre mí</h2>
+                        <p class="text-content-card">
+                            Soy una persona curiosa y práctica: me intereso mucho por la alimentación y cómo influye en el rendimiento físico y el bienestar mental. Gran parte de lo que aprendí hasta ahora vino de videos y creadores que sigo; busco combinar ese aprendizaje informal con una formación académica sólida.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-5 d-flex justify-content-center">
+                    <div class="sobre-mi-image-wrapper">
+                        <img src="image 10.png" alt="Bolsas de verduras" class="sobre-mi-image">
+                    </div>
+                </div>
 
-<!-- FORMACIÓN -->
-<section id="formacion" class="container">
-    <div class="section-box">
-        <h3 class="fw-bold">Formación Académica</h3>
-        <ul>
-            <li>Secundario en curso – orientación en ciencias sociales y naturales.</li>
-            <li>Aprendizaje autodidacta a través de videos, cursos y especialistas en nutrición, entrenamiento y salud pública.</li>
-            <li>Objetivo: ingresar a la Facultad de Medicina (UBA) con orientación en nutrición.</li>
-        </ul>
-    </div>
-</section>
+            </div>
+        </div>
+    </section>
+    
+    <hr>
 
-<!-- HABILIDADES -->
-<section id="habilidades" class="container">
-    <div class="section-box">
-        <h3 class="fw-bold">Habilidades</h3>
-        <span class="badge bg-success m-1">Comunicación clara</span>
-        <span class="badge bg-success m-1">Disciplina</span>
-        <span class="badge bg-success m-1">Planificación de comidas</span>
-        <span class="badge bg-success m-1">Seguimiento de rutinas</span>
-        <span class="badge bg-success m-1">Organización</span>
-    </div>
-</section>
+    
+    <section id="formacion" class="formacion-section section-padding container-fluid target-offset">
+        <div class="container my-5">
+            
+            <div id="leaf-3-1" class="leaf-background"></div>
+            <div id="leaf-3-2" class="leaf-background"></div>
+            <div id="leaf-3-3" class="leaf-background"></div>
+            <div id="leaf-3-4" class="leaf-background"></div>
+            
+            <h2 class="formacion-title-absolute">Formación</h2>
 
-<!-- CONTACTO -->
-<section id="contacto" class="container">
-    <div class="section-box text-center">
-        <h3 class="fw-bold">Contacto</h3>
-        <p>Podés contactarme aquí:</p>
-        <a href="https://linkedin.com" class="btn btn-success m-2" target="_blank">LinkedIn</a>
-        <a href="https://instagram.com" class="btn btn-success m-2" target="_blank">Instagram</a>
-        <a href="mailto:sgr40182@gmail.com" class="btn btn-outline-success m-2">sgr40182@gmail.com</a>
-    </div>
-</section>
+            <div class="row justify-content-end">
+                
+                <div class="col-md-8">
+                    <div class="card-content formacion-list">
+                        
+                        <p>Formación académica</p>
+                        <ul>
+                            <li>**Escuela Secundaria** — En curso (2025)</li>
+                            <li>Actualmente finalizando el secundario. Plan de estudios orientado a ciencias sociales/ciencias naturales.</li>
+                        </ul>
+                        
+                        <p>Autodidacta: Recursos y creadores</p>
+                        <ul>
+                            <li>Aprendizaje continuo a través de videos y creadores especializados en nutrición, entrenamiento y ciencia aplicada.</li>
+                        </ul>
+                        
+                        <p>Objetivo académico</p>
+                        <ul>
+                            <li>Ingresar y estudiar en la **Facultad de Medicina (UBA)** con orientación hacia la nutrición y la salud pública.</li>
+                        </ul>
+                        
+                    </div>
+                </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            </div>
+        </div>
+    </section>
+    
+    <hr>
+    
+    <section id="habilidades" class="habilidades-section section-padding container-fluid target-offset">
+        <div class="container my-5">
+            
+            <h2 class="section-title-main">Habilidades</h2>
+            
+            <div class="habilidades-wrapper position-relative mx-auto" style="max-width: 1000px;"> 
+                
+                <div id="leaf-4-1" class="leaf-background" style="top: 20%; left: 80%; transform: scale(1.0) rotate(10deg); animation-duration: 7s;"></div>
+                <div id="leaf-4-2" class="leaf-background" style="top: 80%; left: 5%; transform: scale(0.9) rotate(-15deg); animation-duration: 9s;"></div>
+                <div id="leaf-4-3" class="leaf-background" style="top: 50%; left: 40%; transform: scale(1.1) rotate(20deg); animation-duration: 6s;"></div>
+                <div id="leaf-4-4" class="leaf-background" style="top: 10%; left: 50%; transform: scale(0.8) rotate(5deg); animation-duration: 8s;"></div>
+                
+                <div id="skill-1" class="skill-blob" style="top: 100px; left: 10%; width: 180px;">Comunicación clara</div>
+                <div id="skill-2" class="skill-blob" style="top: 250px; left: 25%; width: 200px;">Seguimiento de rutinas</div>
+                <div id="skill-3" class="skill-blob" style="top: 150px; left: 50%; width: 150px;">Disciplina</div>
+                <div id="skill-4" class="skill-blob" style="top: 250px; left: 70%; width: 220px;">Planificación básica de comidas</div>
+                
+            </div>
+            
+            <section id="proyectos" class="mt-5 target-offset">
+                <h2 class="section-title-main" style="opacity: 0.6;">Proyectos (Próximamente...)</h2>
+                <p class="text-content-card">Aquí se listarán futuros proyectos relacionados con nutrición y divulgación.</p>
+            </section>
+        </div>
+    </section>
+    
+    <hr>
+    
+    <section id="contacto" class="contacto-section container-fluid target-offset">
+        <div class="container my-5">
+            
+            <div id="leaf-5-1" class="leaf-background" style="top: 10%; left: 15%; transform: scale(1.2) rotate(25deg); animation-duration: 8s;"></div>
+            <div id="leaf-5-2" class="leaf-background" style="top: 70%; right: 10%; transform: scale(0.9) rotate(-10deg); animation-duration: 7s;"></div>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-9 position-relative">
+                    <h3 class="section-title-main text-center mb-5">En resumen</h3>
+                    
+                    <div class="resumen-blob">
+                        <div class="resumen-content">
+                            Me interesa aprender para poder compartir esa información de forma **clara y accesible**. En el futuro espero combinar la formación universitaria con iniciativas de **divulgación y educación alimentaria**.
+                            
+                            <ul class="list-unstyled mt-4">
+                                <li>**Correo:** sgb140182@gmail.com</li>
+                                <li>**Edad:** 17</li>
+                                <li>**Objetivo:** Estudiar en **Facultad de Medicina (UBA)**</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="contact-card-overlay">
+                            <h4>Contáctame</h4>
+                            <div class="d-flex justify-content-center gap-3">
+                                
+                                <a href="https://www.linkedin.com/in/tu-perfil-de-linkedin" target="_blank" class="social-link">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/LinkedIn_logo_initials.png/480px-LinkedIn_logo_initials.png" alt="LinkedIn" class="social-icon">
+                                </a>
+                                
+                                <a href="https://www.instagram.com/tu-usuario-de-instagram" target="_blank" class="social-link">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/1200px-Instagram_icon.png" alt="Instagram" class="social-icon">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
