@@ -1,131 +1,353 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portafolios Interactivos</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Psicología Clínica</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap');
+    </style>
+    
+    <style>
+        /* --- Variables y Reset Básico (COLORES AZULES) --- */
+        :root {
+            --color-bg-light: #f4f7f9; /* Fondo muy claro */
+            --color-blue-primary: #75aadb; /* Azul suave */
+            --color-blue-dark: rgba(100, 149, 206, 0.9); /* Azul oscuro/transparente para nav */
+            --color-card-bg: #fff; 
+            --font-family-primary: 'Quicksand', sans-serif;
+            --color-dark-text: #333;
+        }
+
         body {
-            background: #eef5ff;
-            overflow-x: hidden;
+            background-color: var(--color-bg-light);
+            font-family: var(--font-family-primary);
+            color: var(--color-dark-text);
+            padding-top: 100px; /* Espacio para la Navbar fija */
         }
 
-        /* ---- Círculos animados del portfolio de psicología ---- */
-        .circle {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(140, 180, 255, 0.35);
-            animation: float 8s ease-in-out infinite;
-            z-index: -1;
+        /* --- ESTILOS COMUNES --- */
+        .section-padding {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
         }
-
-        .c1 { width: 280px; height: 280px; top: 10%; left: 5%; animation-duration: 9s; }
-        .c2 { width: 200px; height: 200px; top: 40%; left: 60%; animation-duration: 11s; }
-        .c3 { width: 350px; height: 350px; top: 70%; left: -10%; animation-duration: 10s; }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(25px); }
-            100% { transform: translateY(0px); }
+        
+        .section-title-main {
+            color: var(--color-dark-text); 
+            font-weight: 300;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
         }
-
-        /* Botones navbar */
-        .nav-link {
+        
+        /* Contenedor de texto general (Centrado) */
+        .text-centered-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .lead-text, .text-content-card {
+             color: #555;
             font-weight: 500;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 50px;
+        }
+        
+        /* --- Contenedor de Tarjeta (Frames 3 y 5) --- */
+        .card-content {
+            background-color: var(--color-card-bg);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+        }
+        .card-content h3 {
+            color: var(--color-blue-primary);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .card-content p {
+            font-size: 1rem;
+            line-height: 1.6;
         }
 
-        .section-box {
-            background: white;
-            padding: 30px;
-            border-radius: 18px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        /* --- BARRA DE NAVEGACIÓN FIJA (SIN PROYECTOS) --- */
+        .main-navbar {
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            z-index: 1000;
+            background-color: var(--color-bg-light); 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-box {
+            background-color: var(--color-blue-dark);
+            color: #fff;
+            font-weight: 500;
+            line-height: 1;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .logo-box p { font-weight: 700; }
+        
+        .nav-link-btn {
+            display: inline-block;
+            background-color: var(--color-blue-dark);
+            color: #fff;
+            border: none;
+            padding: 8px 25px;
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .nav-link-btn:hover {
+            background-color: var(--color-blue-primary);
+            color: #fff;
+        }
+        
+        /* Ajuste para que el contenido no quede debajo de la navbar */
+        .target-offset::before {
+            content: "";
+            display: block;
+            height: 90px; 
+            margin: -90px 0 0; 
+        }
+
+        /* --- CÍRCULOS DE FONDO (Animación) --- */
+        @keyframes subtle-float-psy {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translate(7px, -7px) rotate(2deg); opacity: 0.4; }
+            100% { transform: translate(0, 0) rotate(0deg); opacity: 0.6; }
+        }
+
+        .psy-background-circle {
+            position: absolute;
+            background-color: var(--color-blue-primary); 
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            opacity: 0.3; 
+            z-index: 5;
+            animation: subtle-float-psy 12s ease-in-out infinite alternate;
+        }
+        
+        /* Estilos para Habilidades */
+        .skill-tag {
+            display: inline-block;
+            background-color: var(--color-card-bg);
+            color: var(--color-blue-dark);
+            border: 1px solid var(--color-blue-primary);
+            padding: 10px 25px;
+            margin: 8px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: background-color 0.3s, color 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        .skill-tag:hover {
+            background-color: var(--color-blue-primary);
+            color: white;
+            cursor: default;
+        }
+
+        /* --- FRAME 5 (CONTACTO/REFLEXIÓN FINAL) STYLES --- */
+        .contact-card {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 50px; 
+            text-align: center;
+        }
+        .contact-card h3 {
+            color: var(--color-blue-primary);
+            font-weight: 500;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .contact-text {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.7;
             margin-bottom: 40px;
         }
+        /* Estilo para los botones de enlace (Modificado para funcionalidad) */
+        .contact-button {
+            display: inline-block;
+            background-color: var(--color-blue-primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 15px; 
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            /* Fuerza el link a abrir en una nueva pestaña */
+            target: _blank; 
+        }
+        .contact-button:hover {
+            background-color: var(--color-blue-dark);
+            color: white;
+        }
+        
     </style>
 </head>
 <body>
 
-<!-- CÍRCULOS ANIMADOS PSICOLOGÍA -->
-<div class="circle c1"></div>
-<div class="circle c2"></div>
-<div class="circle c3"></div>
-
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="#inicio">Portfolio — Psicología</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" href="#sobre">Sobre mí</a></li>
-                <li class="nav-item"><a class="nav-link" href="#formacion">Formación</a></li>
-                <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
-            </ul>
+    <nav class="main-navbar">
+        <div class="container h-100 d-flex justify-content-between align-items-center">
+             <div class="logo-box p-3 rounded-pill text-white">
+                <small class="d-block">Port-Folio</small>
+                <p class="mb-0">Micael Mandel</p>
+            </div>
+            <div class="nav-links d-flex gap-3">
+                <a href="#inicio" class="nav-link-btn">inicio</a> 
+                <a href="#sobre-mi" class="nav-link-btn">sobre mi</a>
+                <a href="#formacion" class="nav-link-btn">formacion</a>
+                <a href="#habilidades" class="nav-link-btn">habilidades</a>
+                <a href="#contacto" class="nav-link-btn">contacto</a>
+            </div>
         </div>
-    </div>
-</nav>
+    </nav>
 
-<!-- INICIO -->
-<section id="inicio" class="container" style="padding-top:120px;">
-    <div class="section-box">
-        <h2 class="fw-bold text-primary">Portfolio — Psicología</h2>
-        <p>Mi nombre es Julián Micael Mandel, tengo 17 años y estoy finalizando 5to año. Planeo estudiar Psicología para seguir aprendiendo sobre la mente y las emociones.</p>
-    </div>
-</section>
+    <header id="inicio" class="hero-section container-fluid target-offset">
+        <div class="container py-5 h-100 d-flex align-items-center justify-content-center">
+            
+            <div id="psy-circ-1-1" class="psy-background-circle" style="top: 10%; left: 10%; transform: scale(1.0); animation-duration: 9s;"></div>
+            <div id="psy-circ-1-2" class="psy-background-circle" style="top: 80%; left: 30%; transform: scale(0.8); animation-duration: 7s;"></div>
+            <div id="psy-circ-1-3" class="psy-background-circle" style="top: 50%; right: 15%; transform: scale(1.2); animation-duration: 11s;"></div>
+            <div id="psy-circ-1-4" class="psy-background-circle" style="top: 25%; right: 40%; transform: scale(0.9); animation-duration: 8s;"></div>
+            
+            <div class="text-centered-container position-relative" style="z-index: 10;">
+                <h1 class="display-5 mb-4 portfolio-title">
+                    Portfolio – Psicología Clínica
+                </h1>
+                <p class="lead-text">
+                    Mi nombre es Julián Micael Mandel, tengo 17 años y estoy finalizando 5to año de secundaria en La ORT. Planeo estudiar Psicología en la UV para continuar aprendiendo sobre la mente y las emociones.
+                </p>
+            </div>
+            
+        </div>
+    </header>
+    
+    <hr>
+    
+    <section id="sobre-mi" class="sobre-mi-section section-padding container-fluid target-offset">
+        <div class="container my-5">
+            
+            <div id="psy-circ-2-1" class="psy-background-circle" style="top: 10%; left: 10%; transform: scale(1.0); animation-delay: 1s;"></div>
+            <div id="psy-circ-2-2" class="psy-background-circle" style="top: 30%; right: 15%; transform: scale(0.9); animation-delay: 3s;"></div>
+            <div id="psy-circ-2-3" class="psy-background-circle" style="top: 60%; left: 5%; transform: scale(1.3); animation-delay: 0s;"></div>
+            <div id="psy-circ-2-4" class="psy-background-circle" style="top: 85%; right: 25%; transform: scale(1.1); animation-delay: 2s;"></div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="text-centered-container position-relative" style="z-index: 10;">
+                        <h2 class="section-title-main" style="color: var(--color-blue-primary); font-weight: 700;">Sobre mí</h2>
+                        <p class="text-content-card">Durante mucho tiempo sentí que no encajaba y me sentía aislado, hasta que comencé a interesarme en cómo sentimos estas emociones. Me ayudó a entenderme a mí mismo y poder comprender a los demás. Soy curioso, empático, flexible y me encanta aprender sobre la mente humana..
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- SOBRE MÍ -->
-<section id="sobre" class="container">
-    <div class="section-box">
-        <h3 class="fw-bold">Sobre mí</h3>
-        <p>Durante mucho tiempo sentí que no encajaba y me sentía aislado, hasta que empecé a interesarme en cómo sentimos y procesamos emociones. Me ayudó a entenderme mejor y a comprender a los demás. Soy curioso, empático, flexible y me encanta aprender sobre la mente humana.</p>
-    </div>
-</section>
+    <hr>
 
-<!-- FORMACIÓN -->
-<section id="formacion" class="container">
-    <div class="section-box">
-        <h3 class="fw-bold">Formación Académica</h3>
-        <ul>
-            <li>Seminarios: Psicología Social, Psicología del Desarrollo, Evaluación.</li>
-            <li>Investigación: "Impacto de las redes sociales en la autoestima adolescente".</li>
-        </ul>
-    </div>
-</section>
+    <section id="formacion" class="formacion-section section-padding container-fluid target-offset">
+        <div class="container my-5">
+            <h2 class="section-title-main text-center">Formación y Experiencia</h2>
+            
+            <div id="psy-circ-3-1" class="psy-background-circle" style="top: 10%; right: 10%; transform: scale(0.9) rotate(5deg); animation-duration: 7s;"></div>
+            <div id="psy-circ-3-2" class="psy-background-circle" style="top: 50%; left: 15%; transform: scale(1.1) rotate(-10deg); animation-duration: 9s;"></div>
 
-<!-- HABILIDADES -->
-<section id="habilidades" class="container">
-    <div class="section-box">
-        <h3 class="fw-bold">Habilidades</h3>
-        <span class="badge bg-primary m-1">Escucha Activa</span>
-        <span class="badge bg-primary m-1">Empatía</span>
-        <span class="badge bg-primary m-1">Comunicación Efectiva</span>
-        <span class="badge bg-primary m-1">Psicoanálisis</span>
-        <span class="badge bg-primary m-1">Trabajo en equipo</span>
-        <span class="badge bg-primary m-1">Análisis Conductual</span>
-    </div>
-</section>
+            <div class="row justify-content-center g-4 mt-4">
+                
+                <div class="col-md-6">
+                    <div class="card-content" style="min-height: 300px;">
+                        <h3>Formación Académica</h3>
+                        <p>
+                        Lic. en Psicología — Universidad Ejemplo (2021 — presente) Seminarios: Psicología Social, Psicología del Desarrollo, Técnicas de Evaluación. Investigación: “Impacto de las redes sociales en la autoestima adolescente”.
+                        </p>
+                    </div>
+                </div>
 
-<!-- CONTACTO -->
-<section id="contacto" class="container">
-    <div class="section-box text-center">
-        <h3 class="fw-bold">Contacto</h3>
-        <p>Podés encontrarme en los siguientes enlaces:</p>
-        <a href="https://linkedin.com" class="btn btn-primary m-2" target="_blank">LinkedIn</a>
-        <a href="https://instagram.com" class="btn btn-primary m-2" target="_blank">Instagram</a>
-        <a href="mailto:micael.zoom@gmail.com" class="btn btn-outline-primary m-2">micael.zoom@gmail.com</a>
-    </div>
-</section>
+                <div class="col-md-6">
+                    <div class="card-content" style="min-height: 300px;">
+                        <h3>Experiencias</h3>
+                        <p>
+                        Práctica en centro comunitario (2024): orientación psicológica y acompañamiento grupal. Voluntariado en línea: apoyo emocional en tiempos de pandemia. Talleres de gestión emocional y autoconocimiento
+                        </p>
+                    </div>
+                </div>
 
-<!-- BOOTSTRAP JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            </div>
+        </div>
+    </section>
+    
+    <hr>
+    
+    <section id="habilidades" class="habilidades-section section-padding container-fluid target-offset">
+        <div class="container my-5 position-relative" style="z-index: 10;">
+            
+            <div class="psy-background-circle" style="top: 20%; left: 5%; transform: scale(1.2); animation-duration: 8s;"></div>
+            <div class="psy-background-circle" style="bottom: 10%; right: 10%; transform: scale(1.0); animation-duration: 10s;"></div>
+
+            <h2 class="habilidades-title text-start">Habilidades y Enfoques</h2>
+
+            <div class="d-flex flex-wrap justify-content-start gap-3">
+                
+                <span class="skill-tag">Escucha Activa</span>
+                <span class="skill-tag">Empatía</span>
+                <span class="skill-tag">Comunicación efectiva</span>
+                <span class="skill-tag">Psicología cognitiva</span>
+                
+                <span class="skill-tag">Psicoanálisis</span>
+                <span class="skill-tag">Trabajo en equipo</span>
+                <span class="skill-tag">Análisis conductual</span>
+
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="contacto" class="contacto-section section-padding container-fluid target-offset">
+        <div class="container my-5 position-relative">
+            
+             <div class="psy-background-circle" style="top: 5%; left: 40%; transform: scale(1.5); animation-duration: 12s; opacity: 0.2;"></div>
+            <div class="psy-background-circle" style="bottom: 20%; right: 25%; transform: scale(0.7); animation-duration: 8s; opacity: 0.4;"></div>
+
+            <div class="card-content contact-card">
+                <h3 style="font-weight: 700;">Reflexión final</h3>
+                <p class="contact-text">
+                    Entiendo la psicología como una herramienta de transformación y acompañamiento humano. Busco contribuir a espacios de contención y escucha donde las personas puedan reconocerse, sanar y crecer. Para más información podés encontrarme en los siguientes enlaces.
+                </p>
+                
+                <div class="contact-buttons-wrapper d-flex justify-content-center gap-4">
+                    <a href="https://www.linkedin.com/in/michel-mandel-ejemplo" class="contact-button" target="_blank">LinkedIn</a>
+                    
+                    <a href="https://www.instagram.com/michel.mandel.psico" class="contact-button" target="_blank">Instagram</a>
+                    
+                    <a href="mailto:micael.zoom@gmail.com" class="contact-button">micael.zoom@gmail.com</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
